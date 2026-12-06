@@ -2,16 +2,16 @@ import { BlogPosts } from 'app/components/posts'
 
 export default function Page() {
   return (
-    <section>
+      <section>
+          <div
+              aria-hidden="true"
+              className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[4pt] bg-[#39d98a]"
+          />
       <h1 className="mb-8 text-2xl font-semibold tracking-tighter">
         My Portfolio
       </h1>
       <p className="mb-4">
-        {`I'm a Vim enthusiast and tab advocate, finding unmatched efficiency in
-        Vim's keystroke commands and tabs' flexibility for personal viewing
-        preferences. This extends to my support for static typing, where its
-        early error detection ensures cleaner code, and my preference for dark
-        mode, which eases long coding sessions by reducing eye strain.`}
+        {`Senior at Barnard College, Columbia University. Double-majoring in Architecture and Computer Science.`}
       </p>
       <div className="my-8">
         <BlogPosts />

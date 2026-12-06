@@ -1,5 +1,32 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Geist Sans';
+  src: url('/fonts/Geist-Variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/GeistMono-Variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+html {
+  --font-geist-sans: 'Geist Sans', Arial, sans-serif;
+  --font-geist-mono: 'Geist Mono', monospace;
+  --font-body: var(--font-geist-sans);
+  font-family: var(--font-body);
+}
+
+code, pre {
+  font-family: var(--font-geist-mono);
+}
+
 ::selection {
   background-color: #47a3f3;
   color: #fefefe;
@@ -45,6 +72,121 @@ html {
 
 .anchor:hover {
   @apply visible;
+}
+
+.folding-box-demo {
+  --box-ink: #477bd7;
+  --box-paper: #f5f8fc;
+  margin-block: 1.5rem;
+  text-align: center;
+}
+
+.folding-box-stage {
+  position: relative;
+  height: 390px;
+  perspective: 900px;
+}
+
+.folding-box-scene {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--face-size);
+  height: var(--face-size);
+  margin-top: calc(var(--face-size) / -2);
+  margin-left: calc(var(--face-size) / -2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--box-ink);
+  cursor: pointer;
+  font: inherit;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--pitch)) rotateY(var(--yaw)) rotateZ(var(--roll));
+}
+
+.folding-box-face {
+  position: absolute;
+  display: block;
+  width: var(--face-size);
+  height: var(--face-size);
+  background: var(--box-paper);
+  box-shadow: inset 0 0 0 1px var(--box-ink);
+  transform-style: preserve-3d;
+  transition: transform var(--duration) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folding-box-base {
+  top: 0;
+  left: 0;
+}
+
+.folding-box-north {
+  bottom: 100%;
+  left: 0;
+  transform-origin: bottom center;
+  transform: rotateX(var(--fold));
+}
+
+.folding-box-east {
+  top: 0;
+  left: 100%;
+  transform-origin: left center;
+  transform: rotateY(var(--fold));
+}
+
+.folding-box-west {
+  top: 0;
+  right: 100%;
+  transform-origin: right center;
+  transform: rotateY(calc(-1 * var(--fold)));
+}
+
+.folding-box-south {
+  top: 100%;
+  left: 0;
+  transform-origin: top center;
+  transform: rotateX(calc(-1 * var(--fold)));
+}
+
+.folding-box-number {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+
+.folding-box-scene:focus-visible {
+  outline: 2px solid var(--box-ink);
+  outline-offset: 8px;
+}
+
+.folding-box-toggle {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.folding-box-caption {
+  margin-top: 0.75rem;
+  font-size: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .folding-box-demo {
+    --box-ink: #91b8ff;
+    --box-paper: #172234;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folding-box-face {
+    transition: none;
+  }
 }
 
 .prose a {

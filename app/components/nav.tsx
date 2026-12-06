@@ -1,40 +1,50 @@
 import Link from 'next/link'
 
-const navItems = {
-  '/': {
-    name: 'home',
-  },
-  '/blog': {
-    name: 'blog',
-  },
-  'https://vercel.com/templates/next.js/portfolio-starter-kit': {
-    name: 'deploy',
-  },
-}
-
 export function Navbar() {
-  return (
-    <aside className="-ml-[8px] mb-16 tracking-tight">
-      <div className="lg:sticky lg:top-20">
-        <nav
-          className="flex flex-row items-start relative px-0 pb-0 fade md:overflow-auto scroll-pr-6 md:relative"
-          id="nav"
-        >
-          <div className="flex flex-row space-x-0 pr-10">
-            {Object.entries(navItems).map(([path, { name }]) => {
-              return (
-                <Link
-                  key={path}
-                  href={path}
-                  className="transition-all hover:text-neutral-800 dark:hover:text-neutral-200 flex align-middle relative py-1 px-2 m-1"
-                >
-                  {name}
+    return (
+        <nav className="grid grid-cols-12 items-start gap-x-6 px-6 py-5">
+            <div className="col-span-2">
+                <Link href="/">
+                    Caroline<br />Zhang
                 </Link>
-              )
-            })}
-          </div>
+            </div>
+
+            <div className="col-span-3">
+                <p className="mb-3">CS | ARCHITECTURE | XR</p>
+
+                <div className="grid grid-cols-2 gap-x-4">
+                    <div>
+                        <p>About</p>
+                        <p>CV</p>
+                    </div>
+
+                    <div>
+                        <p>Critical Matter</p>
+                        <p>Future Sketches</p>
+                        <p>Tangible Media</p>
+                    </div>
+                </div>
+            </div>
+            <div className="col-span-3">
+            </div>
+
+            <div className="col-span-3 flex items-start gap-4">
+                <div>
+                <p>Dental Anatomy XR</p>
+                <p>Borrowed Remembrances</p>
+                <p>VHard - Bouldering XR</p>
+                <p>Foveated Geometry</p>
+                <p>Library of Living Traces</p>
+                <p>Proximity to Possibility</p>
+                <p>Porous Afterlifes</p>
+                </div>
+                <p className="rotate-180 [writing-mode:vertical-rl]">Projects</p>
+            </div>
+
+            <div className="col-span-1">
+                <p>ALL</p>
+                <p>PDF</p>
+            </div>
         </nav>
-      </div>
-    </aside>
-  )
+    )
 }
