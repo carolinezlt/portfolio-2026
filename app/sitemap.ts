@@ -1,6 +1,7 @@
 import { getBlogPosts } from 'app/blog/utils'
+import { projects, readingPaths } from './projects/data'
 
-export const baseUrl = 'https://portfolio-blog-starter.vercel.app'
+export const baseUrl = 'https://carolinezhang.vercel.app'
 
 export default async function sitemap() {
   let blogs = getBlogPosts().map((post) => ({
@@ -8,7 +9,11 @@ export default async function sitemap() {
     lastModified: post.metadata.publishedAt,
   }))
 
-  let routes = ['', '/blog'].map((route) => ({
+  let routes = [
+    '', '/about', '/cv', '/pdf', '/projects', '/blog',
+    ...projects.map((project) => `/projects/${project.slug}`),
+    ...readingPaths.map((path) => `/paths/${path.slug}`),
+  ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString().split('T')[0],
   }))
